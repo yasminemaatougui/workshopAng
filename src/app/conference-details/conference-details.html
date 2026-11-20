@@ -1,0 +1,19 @@
+@if (conference) {
+  <section class="card">
+    <div class="icon">📋</div>
+    <div class="content">
+      <h2>{{ conference.titre }}</h2>
+      <p>{{ conference.description }}</p>
+      <div class="details-grid">
+        <span><strong>📅 Date :</strong> {{ conference.date }}</span>
+        <span><strong>📍 Lieu :</strong> {{ conference.lieu }}</span>
+        <span>
+          <strong>🎟 Places :</strong>
+          <span [class]="conference.placesRestantes === 0 ? 'complet' : 'dispo'">
+            {{ conference.placesRestantes === 0 ? 'Complet' : conference.placesRestantes + ' restantes' }}
+          </span>
+        </span>
+      </div>
+    </div>
+  </section>
+}

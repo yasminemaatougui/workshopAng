@@ -1,0 +1,21 @@
+<section class="card" id="notifications">
+  <div class="icon">🔔</div>
+  <div>
+    <h2>Zone de notifications</h2>
+    <p>Vous avez {{ notifications().length }} notifications.</p>
+    <button (click)="toggle()">
+      {{ afficher ? 'Cacher' : 'Afficher' }}
+    </button>
+    @if (afficher) {
+      @if (notifications().length > 0) {
+        <ul>
+          @for (notif of notifications(); track $index) {
+            <li>{{ notif }}</li>
+          }
+        </ul>
+      } @else {
+        <p>Aucune notification.</p>
+      }
+    }
+  </div>
+</section>

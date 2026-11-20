@@ -1,0 +1,31 @@
+<section class="card" id="profil">
+  <div class="icon">👤</div>
+  <div>
+    <h2>Profil utilisateur</h2>
+    <p><strong>Nom :</strong> {{ state.user.nom }}</p>
+    <p><strong>Email :</strong> {{ state.user.email }}</p>
+  </div>
+</section>
+
+<section class="card notif-card" id="notifications">
+  <div class="icon notif-icon">🔔</div>
+  <div>
+    <h2>Zone de notifications</h2>
+    <p>Vous avez {{ notifications().length }} notifications.</p>
+    <button (click)="toggle()">
+      {{ afficher ? 'Masquer les notifications' : 'Afficher les notifications' }}
+    </button>
+
+    @if (afficher) {
+      @if (notifications().length > 0) {
+        <ul>
+          @for (notif of notifications(); track $index) {
+            <li>{{ notif }}</li>
+          }
+        </ul>
+      } @else {
+        <p>Aucune notification.</p>
+      }
+    }
+  </div>
+</section>
