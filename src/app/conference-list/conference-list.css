@@ -42,27 +42,58 @@
   color: #444;
 }
 
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #dde6f0;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: #2f6fb4;
+}
+
+.empty-msg {
+  color: #888;
+  font-style: italic;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px 0;
+}
+
 button {
   margin-top: 12px;
   width: 100%;
   padding: 9px;
-  background: #2f6fb4;
   color: white;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  transition: background 0.2s;
-}
-
-button:hover:not(:disabled) {
-  background: #1d5490;
+  transition: background 0.2s, opacity 0.2s;
 }
 
 button:disabled {
-  background: #ccc;
+  opacity: 0.6;
   cursor: not-allowed;
 }
+
+.btn-vert { background: #26a269; }
+.btn-vert:hover:not(:disabled) { background: #1e8050; }
+
+.btn-orange { background: #e67e22; }
+.btn-orange:hover:not(:disabled) { background: #ca6f1e; }
+
+.btn-rouge { background: #e74c3c; }
+.btn-rouge:hover:not(:disabled) { background: #c0392b; }
 
 .dispo { color: #26a269; font-weight: bold; }
 .complet { color: #e74c3c; font-weight: bold; }
@@ -70,4 +101,9 @@ button:disabled {
 .conference-card.selected {
   border: 2px solid #2f6fb4;
   background: #eaf2fb;
+  cursor: pointer;
+}
+
+.conference-card {
+  cursor: pointer;
 }
