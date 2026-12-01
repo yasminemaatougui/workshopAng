@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
-import { Conference } from '../conference-list/conference-list';
+import { Component, Input, inject } from '@angular/core';
+import { Conference } from '../services/conference.service';
+import { BookingService } from '../services/booking.service';
 
 @Component({
   selector: 'app-conference-details',
@@ -9,4 +10,5 @@ import { Conference } from '../conference-list/conference-list';
 })
 export class ConferenceDetails {
   @Input() conference: Conference | null = null;
+  protected bookingService = inject(BookingService);
 }

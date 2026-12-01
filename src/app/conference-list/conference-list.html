@@ -2,7 +2,7 @@
   <h1>Nos conférences</h1>
 
   <div class="conference-list">
-    @for (conference of conferences; track conference.id) {
+    @for (conference of conferenceService.conferences(); track conference.id) {
       <div class="conference-card" [class.selected]="selectedConference?.id === conference.id">
         <h2>{{ conference.titre }}</h2>
         <p><strong>Date :</strong> {{ conference.date }}</p>
@@ -13,11 +13,20 @@
             {{ conference.placesRestantes === 0 ? 'Complet' : conference.placesRestantes + ' restantes' }}
           </span>
         </p>
-        <button
-          (click)="selectConference(conference)"
-          [disabled]="conference.placesRestantes === 0">
-          Sélectionner
-        </button>
+        <div class="actions">
+          <button (click)="selectConference(conference)" [disabled]="conference.placesRestantes === 0">
+            Détails
+          </button>
+          @if (bookingService.isBooked(conference.id)) {
+            <button class="btn-cancel" (click)="bookingService.cancel(conference.id)">
+              Annuler
+            </button>
+          } @else {
+            <button class="btn-book" (click)="bookingService.book(conference.id)" [disabled]="conference.placesRestantes === 0">
+              Réserver
+            </button>
+          }
+        </div>
       </div>
     }
   </div>

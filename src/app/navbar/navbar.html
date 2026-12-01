@@ -1,7 +1,12 @@
 <nav class="navbar">
   <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Accueil</a>
   <a routerLink="/profil" routerLinkActive="active">Profil</a>
-  <a routerLink="/conferences" routerLinkActive="active">Conférences</a>
+  <a routerLink="/conferences" routerLinkActive="active">
+    Conférences
+    @if (bookingService.count() > 0) {
+      <span class="badge">{{ bookingService.count() }}</span>
+    }
+  </a>
   <a routerLink="/amis" routerLinkActive="active">Amis</a>
   <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
   <a routerLink="/admin" routerLinkActive="active">Admin</a>

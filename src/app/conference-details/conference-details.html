@@ -14,6 +14,18 @@
           </span>
         </span>
       </div>
+      <div class="actions">
+        @if (bookingService.isBooked(conference.id)) {
+          <span class="badge-booked">Réservé</span>
+          <button class="btn-cancel" (click)="bookingService.cancel(conference.id)">
+            Annuler la réservation
+          </button>
+        } @else {
+          <button class="btn-book" (click)="bookingService.book(conference.id)" [disabled]="conference.placesRestantes === 0">
+            Réserver ma place
+          </button>
+        }
+      </div>
     </div>
   </section>
 }
