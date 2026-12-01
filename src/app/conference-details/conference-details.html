@@ -24,7 +24,7 @@
             Annuler l'inscription
           </button>
         } @else {
-          <button class="btn-book" (click)="bookingService.book(conference.id)" [disabled]="(conference.maxParticipants - conference.nbParticipants) === 0">
+          <button class="btn-book" (click)="sInscrire(conference.id)" [disabled]="(conference.maxParticipants - conference.nbParticipants) === 0">
             S'inscrire
           </button>
         }

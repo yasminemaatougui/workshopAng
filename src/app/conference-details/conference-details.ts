@@ -1,6 +1,6 @@
 import { Component, Input, inject } from '@angular/core';
 import { UpperCasePipe, DatePipe } from '@angular/common';
-import { Conference } from '../services/conference.service';
+import { Conference, ConferenceService } from '../services/conference.service';
 import { BookingService } from '../services/booking.service';
 
 @Component({
@@ -12,4 +12,10 @@ import { BookingService } from '../services/booking.service';
 export class ConferenceDetails {
   @Input() conference: Conference | null = null;
   protected bookingService = inject(BookingService);
+  protected conferenceService = inject(ConferenceService);
+
+  sInscrire(id: number): void {
+    this.conferenceService.sInscrire(id);
+    this.bookingService.book(id);
+  }
 }

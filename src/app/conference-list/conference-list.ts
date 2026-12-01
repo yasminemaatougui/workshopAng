@@ -16,7 +16,11 @@ export class ConferenceList {
   protected bookingService = inject(BookingService);
 
   recherche = '';
-  selectedConference: Conference | null = null;
+  selectedConferenceId: number | null = null;
+
+  get selectedConference(): Conference | null {
+    return this.conferenceService.conferences().find(c => c.id === this.selectedConferenceId) ?? null;
+  }
 
   get conferencesFiltered(): Conference[] {
     return this.conferenceService.conferences().filter(c =>
@@ -31,6 +35,6 @@ export class ConferenceList {
   }
 
   selectConference(conference: Conference): void {
-    this.selectedConference = conference;
+    this.selectedConferenceId = conference.id;
   }
 }
